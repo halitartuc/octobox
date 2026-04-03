@@ -1,0 +1,17 @@
+# Octobox Gitignore
+
+bin/
+app/
+data/
+tmp/
+backup/
+setup_output/
+__pycache__/
+*.pyc
+build/
+dist/
+*.exe
+*.lnk
+*.spec
+.vscode/
+.idea/

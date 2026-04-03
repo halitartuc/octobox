@@ -1,0 +1,186 @@
+# Tor state file last generated on 2026-04-02 10:28:20 local time
+# Other times below are in UTC
+# You *do not* need to edit this file.
+
+CircuitBuildTimeBin 205 1
+CircuitBuildTimeBin 215 1
+CircuitBuildTimeBin 225 4
+CircuitBuildTimeBin 235 4
+CircuitBuildTimeBin 245 8
+CircuitBuildTimeBin 255 10
+CircuitBuildTimeBin 265 9
+CircuitBuildTimeBin 275 10
+CircuitBuildTimeBin 285 13
+CircuitBuildTimeBin 295 6
+CircuitBuildTimeBin 305 15
+CircuitBuildTimeBin 315 17
+CircuitBuildTimeBin 325 16
+CircuitBuildTimeBin 335 16
+CircuitBuildTimeBin 345 18
+CircuitBuildTimeBin 355 13
+CircuitBuildTimeBin 365 19
+CircuitBuildTimeBin 375 12
+CircuitBuildTimeBin 385 18
+CircuitBuildTimeBin 395 18
+CircuitBuildTimeBin 405 15
+CircuitBuildTimeBin 415 21
+CircuitBuildTimeBin 425 11
+CircuitBuildTimeBin 435 17
+CircuitBuildTimeBin 445 11
+CircuitBuildTimeBin 455 12
+CircuitBuildTimeBin 465 16
+CircuitBuildTimeBin 475 9
+CircuitBuildTimeBin 485 10
+CircuitBuildTimeBin 495 12
+CircuitBuildTimeBin 505 9
+CircuitBuildTimeBin 515 4
+CircuitBuildTimeBin 525 4
+CircuitBuildTimeBin 535 9
+CircuitBuildTimeBin 545 6
+CircuitBuildTimeBin 555 9
+CircuitBuildTimeBin 565 7
+CircuitBuildTimeBin 575 4
+CircuitBuildTimeBin 585 4
+CircuitBuildTimeBin 595 9
+CircuitBuildTimeBin 605 3
+CircuitBuildTimeBin 615 9
+CircuitBuildTimeBin 625 4
+CircuitBuildTimeBin 635 7
+CircuitBuildTimeBin 645 11
+CircuitBuildTimeBin 655 4
+CircuitBuildTimeBin 665 8
+CircuitBuildTimeBin 675 11
+CircuitBuildTimeBin 685 4
+CircuitBuildTimeBin 695 4
+CircuitBuildTimeBin 705 1
+CircuitBuildTimeBin 715 10
+CircuitBuildTimeBin 725 2
+CircuitBuildTimeBin 735 10
+CircuitBuildTimeBin 745 5
+CircuitBuildTimeBin 755 3
+CircuitBuildTimeBin 765 8
+CircuitBuildTimeBin 775 2
+CircuitBuildTimeBin 785 9
+CircuitBuildTimeBin 795 5
+CircuitBuildTimeBin 805 3
+CircuitBuildTimeBin 815 7
+CircuitBuildTimeBin 825 6
+CircuitBuildTimeBin 835 5
+CircuitBuildTimeBin 845 6
+CircuitBuildTimeBin 855 6
+CircuitBuildTimeBin 865 5
+CircuitBuildTimeBin 875 4
+CircuitBuildTimeBin 885 5
+CircuitBuildTimeBin 895 8
+CircuitBuildTimeBin 905 6
+CircuitBuildTimeBin 915 6
+CircuitBuildTimeBin 925 9
+CircuitBuildTimeBin 935 7
+CircuitBuildTimeBin 945 6
+CircuitBuildTimeBin 955 9
+CircuitBuildTimeBin 965 4
+CircuitBuildTimeBin 975 3
+CircuitBuildTimeBin 985 8
+CircuitBuildTimeBin 995 3
+CircuitBuildTimeBin 1005 4
+CircuitBuildTimeBin 1015 10
+CircuitBuildTimeBin 1025 4
+CircuitBuildTimeBin 1035 10
+CircuitBuildTimeBin 1045 1
+CircuitBuildTimeBin 1055 7
+CircuitBuildTimeBin 1065 2
+CircuitBuildTimeBin 1075 3
+CircuitBuildTimeBin 1085 2
+CircuitBuildTimeBin 1095 8
+CircuitBuildTimeBin 1105 3
+CircuitBuildTimeBin 1115 3
+CircuitBuildTimeBin 1125 1
+CircuitBuildTimeBin 1145 1
+CircuitBuildTimeBin 1155 3
+CircuitBuildTimeBin 1165 2
+CircuitBuildTimeBin 1175 2
+CircuitBuildTimeBin 1185 2
+CircuitBuildTimeBin 1195 1
+CircuitBuildTimeBin 1215 2
+CircuitBuildTimeBin 1265 1
+CircuitBuildTimeBin 1275 1
+CircuitBuildTimeBin 1315 1
+CircuitBuildTimeBin 1355 1
+CircuitBuildTimeBin 1365 1
+CircuitBuildTimeBin 1385 1
+CircuitBuildTimeBin 1425 1
+CircuitBuildTimeBin 1435 1
+CircuitBuildTimeBin 1465 1
+CircuitBuildTimeBin 1515 1
+CircuitBuildTimeBin 1555 1
+CircuitBuildTimeBin 1685 3
+CircuitBuildTimeBin 1735 1
+CircuitBuildTimeBin 1795 1
+CircuitBuildTimeBin 1835 1
+CircuitBuildTimeBin 1885 1
+CircuitBuildTimeBin 1905 1
+CircuitBuildTimeBin 1975 1
+CircuitBuildTimeBin 1995 1
+CircuitBuildTimeBin 2065 1
+CircuitBuildTimeBin 2405 1
+CircuitBuildTimeBin 2415 1
+CircuitBuildTimeBin 2425 1
+CircuitBuildTimeBin 2455 1
+CircuitBuildTimeBin 2565 1
+CircuitBuildTimeBin 3265 1
+CircuitBuildTimeBin 3285 1
+CircuitBuildTimeBin 5065 1
+CircuitBuildTimeBin 6775 1
+CircuitBuildTimeBin 6965 1
+CircuitBuildTimeBin 7145 1
+CircuitBuildTimeBin 7585 1
+CircuitBuildTimeBin 7615 1
+CircuitBuildTimeBin 7915 1
+CircuitBuildTimeBin 8155 1
+CircuitBuildTimeBin 8585 1
+CircuitBuildTimeBin 8975 1
+CircuitBuildTimeBin 9455 1
+CircuitBuildTimeBin 11655 1
+CircuitBuildTimeBin 13415 1
+CircuitBuildTimeBin 28035 1
+CircuitBuildAbandonedCount 223
+Dormant 0
+Guard in=default rsa_id=4274E768BA01560E90FB12CE9E9366C6E19B1AF1 nickname=migos sampled_on=2026-03-23T13:33:18 sampled_idx=0 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-26T18:37:31 confirmed_idx=1 pb_use_attempts=86.000000 pb_use_successes=86.000000 pb_circ_attempts=180.500000 pb_circ_successes=173.000000 pb_successful_circuits_closed=171.500000 pb_collapsed_circuits=1.500000 pb_timeouts=3.000000
+Guard in=default rsa_id=CFE52F8C180D13D0D730C818774EA502FF2073B4 nickname=SwissNETLNOB sampled_on=2026-03-26T17:08:33 sampled_idx=1 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-31T02:46:24 confirmed_idx=0 pb_use_attempts=77.125000 pb_use_successes=77.125000 pb_circ_attempts=155.500000 pb_circ_successes=152.500000 pb_successful_circuits_closed=149.000000 pb_collapsed_circuits=3.500000 pb_timeouts=4.000000
+Guard in=default rsa_id=1028D27EAFC35B6B7921BC72CD60A5DD73945AE9 nickname=bauruine sampled_on=2026-03-22T04:50:34 sampled_idx=2 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=8EED46FF99D4A237356D8B365F94B43F2444C0AD nickname=sciurus1 sampled_on=2026-03-28T22:24:52 sampled_idx=3 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=9165301E95F49603BA705CAB9953074F091FECDA nickname=haveyoueatentoday sampled_on=2026-03-28T20:47:06 sampled_idx=4 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=9BB7355684F9F4246306F8D14A149B3FE60D3B7E nickname=prsv sampled_on=2026-03-27T14:25:47 sampled_idx=5 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=C99B344D0FFFCD1A51657387771F812E250269B5 nickname=remington sampled_on=2026-03-31T03:31:42 sampled_idx=6 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=8416B5F09A895769E77AC0C9356160FB45185A0C nickname=Relay05MaskAD sampled_on=2026-03-27T13:50:40 sampled_idx=7 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-29T01:33:00 confirmed_idx=7 pb_use_attempts=18.000000 pb_use_successes=18.000000 pb_circ_attempts=24.000000 pb_circ_successes=24.000000 pb_successful_circuits_closed=24.000000
+Guard in=default rsa_id=A5CAF012A4A940914DC441746B9342A6EC116417 nickname=Unnamed sampled_on=2026-03-20T15:02:18 sampled_idx=8 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-04-01T01:24:15 confirmed_idx=2 pb_use_attempts=15.000000 pb_use_successes=15.000000 pb_circ_attempts=19.000000 pb_circ_successes=19.000000 pb_successful_circuits_closed=19.000000
+Guard in=default rsa_id=67A54EDB7DADDBBC1E8A07F1EF82364BDAA896B7 nickname=fuckfbi sampled_on=2026-03-22T17:11:56 sampled_idx=9 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-04-01T07:35:07 confirmed_idx=5
+Guard in=default rsa_id=13DC00AF2267554908CE0FCA82687B44968A701F nickname=OkrRelay sampled_on=2026-03-26T21:59:10 sampled_idx=10 sampled_by=0.4.9.5 unlisted_since=2026-03-30T03:13:45 listed=0
+Guard in=default rsa_id=616C915B1EA788FA1177EF6194608C0E13B28A96 nickname=magic848relay sampled_on=2026-03-28T06:15:38 sampled_idx=11 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-30T10:01:46 confirmed_idx=3
+Guard in=default rsa_id=B765AA8B1B31AAF09B203B7176772B955734CEE8 nickname=Durst sampled_on=2026-03-23T18:17:10 sampled_idx=12 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-21T18:49:44 confirmed_idx=4
+Guard in=default rsa_id=9289033F9CC6667E4A8B457C462E754F01C044F0 nickname=Kamacuras sampled_on=2026-03-22T05:27:29 sampled_idx=13 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-31T12:22:20 confirmed_idx=6 pb_circ_attempts=1.000000 pb_circ_successes=1.000000 pb_collapsed_circuits=1.000000 pb_timeouts=1.000000
+Guard in=default rsa_id=833024B3C4893AF10663483F28C51E6CA6BD6508 nickname=ForPrivacyNET sampled_on=2026-03-22T16:07:31 sampled_idx=14 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=6130C9751D4B09E9E7AEBE96A1ED81E940BAD345 nickname=cvbnet3 sampled_on=2026-03-28T02:04:23 sampled_idx=15 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=CEA6FADCCE3BDBE3AEDF79C4643759F5DAC12DC5 nickname=taleggio sampled_on=2026-03-30T16:44:40 sampled_idx=16 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-29T12:59:41 confirmed_idx=10 pb_circ_attempts=60.000000 pb_circ_successes=60.000000 pb_successful_circuits_closed=13.000000 pb_collapsed_circuits=47.000000 pb_timeouts=58.000000
+Guard in=default rsa_id=FC003BAD97BC06BF4B1CECB6423929D66FF34932 nickname=prsv sampled_on=2026-03-30T15:27:56 sampled_idx=17 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-28T02:52:29 confirmed_idx=9 pb_circ_attempts=16.000000 pb_circ_successes=16.000000 pb_successful_circuits_closed=11.000000 pb_collapsed_circuits=5.000000 pb_timeouts=16.000000
+Guard in=default rsa_id=11E608CBB7734185D7B76F3E1230B3051717A28C nickname=kol3v14b sampled_on=2026-03-29T00:48:40 sampled_idx=18 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-29T21:25:43 confirmed_idx=11 pb_circ_attempts=10.000000 pb_circ_successes=10.000000 pb_successful_circuits_closed=10.000000 pb_timeouts=10.000000
+Guard in=default rsa_id=E680D2E9D61D1624569BBF4C3068461E265A234B nickname=prsv sampled_on=2026-03-26T18:09:09 sampled_idx=19 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-26T21:13:09 confirmed_idx=12 pb_circ_attempts=9.000000 pb_circ_successes=8.000000 pb_successful_circuits_closed=7.000000 pb_collapsed_circuits=1.000000 pb_timeouts=8.000000
+Guard in=default rsa_id=F4A4D78F16E9A0353AD5BBEF4632C7022E20FB20 nickname=XtorX sampled_on=2026-03-30T15:31:03 sampled_idx=20 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-21T13:51:54 confirmed_idx=14 pb_circ_attempts=12.000000 pb_circ_successes=9.000000 pb_successful_circuits_closed=6.000000 pb_collapsed_circuits=3.000000 pb_timeouts=12.000000
+Guard in=default rsa_id=91892720F9262CB37B91A7176D3D2280F7AF14BE nickname=chooThaineha sampled_on=2026-03-22T22:34:47 sampled_idx=21 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-28T15:03:27 confirmed_idx=13 pb_circ_attempts=9.000000 pb_circ_successes=9.000000 pb_successful_circuits_closed=4.000000 pb_collapsed_circuits=5.000000 pb_timeouts=8.000000
+Guard in=default rsa_id=837F0856A5E8711E27F029C5615BA3C4A97850B6 nickname=sipeovh1 sampled_on=2026-03-29T07:27:28 sampled_idx=22 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-24T07:40:17 confirmed_idx=8 pb_use_attempts=14.000000 pb_use_successes=14.000000 pb_circ_attempts=15.000000 pb_circ_successes=15.000000 pb_successful_circuits_closed=14.000000 pb_collapsed_circuits=1.000000
+Guard in=default rsa_id=97249883E6A8A76F4DAA4241FFDA8D5B7033E5B6 nickname=nikobrim sampled_on=2026-03-23T05:14:34 sampled_idx=23 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-28T11:16:30 confirmed_idx=15 pb_circ_attempts=6.000000 pb_circ_successes=6.000000 pb_successful_circuits_closed=6.000000 pb_timeouts=5.000000
+Guard in=default rsa_id=41C66EF98021A7DF9D138942F25C7AEB438AB744 nickname=azadisrvs sampled_on=2026-03-22T09:20:46 sampled_idx=24 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-25T02:54:34 confirmed_idx=16 pb_circ_attempts=3.000000 pb_circ_successes=3.000000 pb_successful_circuits_closed=2.000000 pb_collapsed_circuits=1.000000 pb_timeouts=3.000000
+Guard in=default rsa_id=B6F6A56C5DB1CFB18692695923B3E429758C9A3A nickname=Anguiped sampled_on=2026-03-30T09:46:17 sampled_idx=25 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-21T22:29:19 confirmed_idx=19 pb_circ_attempts=1.000000 pb_circ_successes=1.000000 pb_successful_circuits_closed=1.000000 pb_timeouts=1.000000
+Guard in=default rsa_id=C60488C05F45036646392FB59EC67452C857B3C0 nickname=NTH131R1 sampled_on=2026-03-28T08:57:30 sampled_idx=26 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-24T04:37:56 confirmed_idx=17 pb_circ_attempts=1.000000 pb_circ_successes=1.000000 pb_successful_circuits_closed=1.000000 pb_timeouts=1.000000
+Guard in=default rsa_id=8E3700E561E8E080564648601093AC9570080D8D nickname=gibson44 sampled_on=2026-03-28T02:01:44 sampled_idx=27 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-03-31T08:29:57 confirmed_idx=18 pb_circ_attempts=1.000000 pb_circ_successes=1.000000 pb_successful_circuits_closed=1.000000 pb_timeouts=1.000000
+Guard in=default rsa_id=7F4FDE3BDA8010E1FEE4E1AF4554D08F2003383A nickname=prsv sampled_on=2026-03-27T06:23:09 sampled_idx=28 sampled_by=0.4.9.5 listed=1 confirmed_on=2026-04-01T22:35:45 confirmed_idx=20 pb_circ_attempts=1.000000 pb_circ_successes=1.000000 pb_successful_circuits_closed=1.000000 pb_timeouts=1.000000
+Guard in=default rsa_id=A208C66E3BAF32B70920EB6AF8081F7CFA5DB1D1 nickname=Beanbag sampled_on=2026-03-27T20:56:20 sampled_idx=29 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=30BFB9E2ED011EA4434109DF3A4C9480B7D2F68B nickname=SOL42 sampled_on=2026-03-22T04:00:28 sampled_idx=30 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=FF3059E77E5D22F1C3B20CCBE125691AD27588DD nickname=relay sampled_on=2026-03-28T14:46:24 sampled_idx=31 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=76D58DE9BF46B35984FC45BB0BAE361A66968ABF nickname=Merlin sampled_on=2026-03-29T14:28:32 sampled_idx=32 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=1C0736CF3744A3B87C2D2269B8BD3388C7E60552 nickname=FreedomFries2 sampled_on=2026-03-23T13:46:35 sampled_idx=33 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=81AE230D4E2915CC562C0D202D19B3F0F385144A nickname=Blastoise sampled_on=2026-04-01T12:19:31 sampled_idx=34 sampled_by=0.4.9.5 listed=1
+Guard in=default rsa_id=3050CCFCFE480113BA64ADC51BE11116643E89A1 nickname=bananaanarchy sampled_on=2026-03-29T18:34:48 sampled_idx=35 sampled_by=0.4.9.5 listed=1
+LastWritten 2026-04-02 07:28:20
+TorVersion Tor 0.4.9.5 (git-1442ca4852283d66)
+TotalBuildTimes 1000

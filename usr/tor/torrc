@@ -1,0 +1,6 @@
+DataDirectory C:/octobox/usr/tor
+HiddenServiceDir C:/octobox/usr/tor/service
+HiddenServicePort 80 127.0.0.1:80
+SocksPort 9050
+ControlPort 9051
+CookieAuthentication 1
