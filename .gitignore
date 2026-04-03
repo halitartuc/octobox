@@ -1,0 +1,15 @@
+# Octobox Minimal Gitignore
+# Only excluding temporary and private backup data
+
+tmp/
+backup/
+setup_output/
+*.log
+__pycache__/
+.vscode/
+.idea/
+*.lnk
+*.spec
+node_modules/
+venv/
+.venv/

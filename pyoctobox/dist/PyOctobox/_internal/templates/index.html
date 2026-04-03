@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="{{ 'tr' if t.LANG_ENGLISH != 'English' else 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.TITLE_MAIN }}</title>
+    <meta name="description" content="Octobox Pro: Python-powered for web development.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/static/logo.ico">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon-wrap">
+                        <img src="/static/logo.png" alt="Octobox" style="width: 40px; height: 40px; object-fit: contain;">
+                        <span class="logo-pulse"></span>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">Octobox</span>
+                        <span class="logo-subtitle">{{ t.SUBTITLE }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-label">{{ t.MENU_MAIN }}</span>
+                    <a class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard')">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>{{ t.PAGE_DASHBOARD }}</span>
+                    </a>
+                    <a class="nav-item" data-page="services" onclick="switchPage('services')">
+                        <i class="fa-solid fa-server"></i>
+                        <span>{{ t.PAGE_SERVICES }}</span>
+                        <span class="nav-badge" id="nav-badge-services">0</span>
+                    </a>
+                    <a class="nav-item" data-page="projects" onclick="switchPage('projects')">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>{{ t.PAGE_PROJECTS }}</span>
+                    </a>
+                    <a class="nav-item" data-page="databases" onclick="switchPage('databases')">
+                        <i class="fa-solid fa-database"></i>
+                        <span>{{ t.PAGE_DATABASES }}</span>
+                    </a>
+                    <a class="nav-item" data-page="nodejs" onclick="switchPage('nodejs')">
+                        <i class="fa-brands fa-node-js"></i>
+                        <span>{{ t.PAGE_NODEJS }}</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-label">{{ t.MENU_TOOLS }}</span>
+                    <a class="nav-item" data-page="terminal" onclick="switchPage('terminal')">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>{{ t.PAGE_TERMINAL }}</span>
+                    </a>
+                    <a class="nav-item" data-page="logs" onclick="switchPage('logs')">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>{{ t.PAGE_LOGS }}</span>
+                    </a>
+                    <a class="nav-item" data-page="ports" onclick="switchPage('ports')">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <span>{{ t.PAGE_PORTS }}</span>
+                    </a>
+                        <a href="javascript:void(0)" class="nav-item" data-page="tor" onclick="switchPage('tor')">
+                            <i class="fa-solid fa-mask"></i> <span>{{ t.PAGE_TOR or 'Tor' }}</span>
+                        </a>
+                        <a href="javascript:void(0)" class="nav-item" data-page="ddns" onclick="switchPage('ddns')">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> <span>{{ t.PAGE_DDNS or 'Dynamic DNS' }}</span>
+                        </a>
+                        <a href="javascript:void(0)" class="nav-item" data-page="pubdomain" onclick="switchPage('pubdomain')">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>{{ t.PAGE_PUBDOMAIN or 'Public Domain' }}</span>
+                    </a>
+                    <a class="nav-item" data-page="hosts" onclick="switchPage('hosts')">
+                        <i class="fa-solid fa-file-code"></i>
+                        <span>{{ t.PAGE_HOSTS }}</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-label">{{ t.MENU_SETTINGS }}</span>
+                    <a class="nav-item" data-page="settings" onclick="switchPage('settings')">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>{{ t.PAGE_CONFIG }}</span>
+                    </a>
+                    <a class="nav-item" data-page="tools" onclick="switchPage('tools')">
+                        <i class="fa-solid fa-toolbox"></i>
+                        <span>{{ t.PAGE_TOOLKIT }}</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-system-info" id="sidebar-sys-info">
+                    <div class="sys-stat">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span id="sidebar-cpu">0%</span>
+                    </div>
+                    <div class="sys-stat">
+                        <i class="fa-solid fa-hard-drive"></i>
+                        <span id="sidebar-ram">0%</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-area">
+            <!-- Top Bar -->
+            <header class="topbar" id="topbar">
+                <div class="topbar-left">
+                    <button class="topbar-menu-btn" id="sidebar-toggle" onclick="toggleSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h2 class="page-title" id="page-title">Dashboard</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="quick-actions-bar">
+                        <button class="action-btn" onclick="toggleTheme()" title="{{ t.THEME_TOGGLE }}">
+                            <i class="fa-solid fa-circle-half-stroke"></i>
+                        </button>
+                        <button class="action-btn action-btn-success" id="btn-start-all" onclick="startAll()">
+                            <i class="fa-solid fa-play"></i> {{ t.BTN_START_ALL }}
+                        </button>
+                        <button class="action-btn action-btn-danger" id="btn-stop-all" onclick="stopAll()">
+                            <i class="fa-solid fa-stop"></i> {{ t.BTN_STOP_ALL }}
+                        </button>
+                        <button class="action-btn action-btn-ghost" onclick="refreshAll()">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </button>
+                        <div class="lang-dropdown" id="lang-dropdown">
+                            <button class="lang-drop-btn" onclick="toggleLangMenu()">
+                                <i class="fa-solid fa-language"></i>
+                                <span>{{ 'EN' if t.LANG_ENGLISH == 'English' else 'TR' }}</span>
+                                <i class="fa-solid fa-chevron-down drop-arrow"></i>
+                            </button>
+                            <div class="lang-drop-menu" id="lang-menu">
+                                <div class="lang-drop-item {% if t.LANG_ENGLISH == 'English' %}active{% endif %}" onclick="changeLanguage('English')">
+                                    <span class="lang-flag">🇺🇸</span>
+                                    <span>English</span>
+                                    {% if t.LANG_ENGLISH == 'English' %}<i class="fa-solid fa-check"></i>{% endif %}
+                                </div>
+                                <div class="lang-drop-item {% if t.LANG_ENGLISH != 'English' %}active{% endif %}" onclick="changeLanguage('Turkish')">
+                                    <span class="lang-flag">🇹🇷</span>
+                                    <span>Türkçe</span>
+                                    {% if t.LANG_ENGLISH != 'English' %}<i class="fa-solid fa-check"></i>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="topbar-status">
+                        <span class="status-pill" id="global-status-pill">
+                            <span class="pulse-dot"></span>
+                            <span id="running-count">0</span> {{ t.STATUS_ACTIVE }}
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content" id="page-content">
+
+                <!-- Dashboard Page -->
+                <section class="page active" id="page-dashboard">
+                    <!-- Stats Row -->
+                    <div class="stats-row" id="stats-row">
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon stat-icon-cpu"><i class="fa-solid fa-microchip"></i></div>
+                            <div class="stat-body">
+                                <span class="stat-value" id="stat-cpu">0%</span>
+                                <span class="stat-label">{{ t.STAT_CPU }}</span>
+                            </div>
+                            <div class="stat-chart">
+                                <canvas id="cpu-sparkline" width="80" height="32"></canvas>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon stat-icon-ram"><i class="fa-solid fa-memory"></i></div>
+                            <div class="stat-body">
+                                <span class="stat-value" id="stat-ram">0 GB</span>
+                                <span class="stat-label">{{ t.STAT_RAM }}</span>
+                            </div>
+                            <div class="stat-progress">
+                                <div class="progress-bar"><div class="progress-fill" id="ram-progress" style="width:0%"></div></div>
+                                <span class="stat-detail" id="stat-ram-detail">0 / 0 GB</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon stat-icon-disk"><i class="fa-solid fa-hard-drive"></i></div>
+                            <div class="stat-body">
+                                <span class="stat-value" id="stat-disk">0%</span>
+                                <span class="stat-label">{{ t.STAT_DISK }}</span>
+                            </div>
+                            <div class="stat-progress">
+                                <div class="progress-bar"><div class="progress-fill progress-fill-disk" id="disk-progress" style="width:0%"></div></div>
+                                <span class="stat-detail" id="stat-disk-detail">0 / 0 GB</span>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon stat-icon-uptime"><i class="fa-solid fa-clock"></i></div>
+                            <div class="stat-body">
+                                <span class="stat-value" id="stat-uptime">0s 0dk</span>
+                                <span class="stat-label">{{ t.STAT_UPTIME }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services Overview -->
+                    <div class="dashboard-grid">
+                        <div class="dashboard-section glass-card">
+                            <div class="section-head">
+                                <h3><i class="fa-solid fa-server"></i> Servisler</h3>
+                                <div class="section-head-actions">
+                                    <button class="btn-sm" title="Dashboard'da gösterilecek servisleri düzenle" onclick="switchPage('settings')"><i class="fa-solid fa-pencil"></i></button>
+                                    <button class="btn-sm btn-success" onclick="startAll()"><i class="fa-solid fa-play"></i> Tümü</button>
+                                    <button class="btn-sm btn-danger" onclick="stopAll()"><i class="fa-solid fa-stop"></i> Durdur</button>
+                                </div>
+                            </div>
+                            <div class="services-compact" id="dashboard-services"></div>
+                        </div>
+                        <div class="dashboard-section glass-card">
+                            <div class="section-head">
+                                <h3><i class="fa-solid fa-link"></i> {{ t.QUICK_ACCESS }}</h3>
+                                <div class="section-head-actions">
+                                    <button class="btn-sm" title="Hızlı erişim linklerini düzenle" onclick="switchPage('settings')"><i class="fa-solid fa-pencil"></i></button>
+                                </div>
+                            </div>
+                            <div class="quick-links" id="quick-links"></div>
+                        </div>
+                    </div>
+
+                    <!-- Resource per service -->
+                    <div class="glass-card resource-section">
+                        <div class="section-head">
+                            <h3><i class="fa-solid fa-chart-simple"></i> {{ t.SERVICE_RESOURCES }}</h3>
+                        </div>
+                        <div class="resource-bars" id="resource-bars"></div>
+                    </div>
+                </section>
+
+                <!-- Services Page -->
+                <section class="page" id="page-services">
+                    <div class="services-grid" id="services-grid"></div>
+                </section>
+
+                <!-- Projects Page -->
+                <section class="page" id="page-projects">
+                    <div class="page-toolbar">
+                        <button class="action-btn action-btn-primary" onclick="autoCreateVhosts()">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> {{ t.BTN_AUTO_VHOST }}
+                        </button>
+                    </div>
+                    <div class="projects-grid" id="projects-grid"></div>
+                </section>
+
+                <!-- Databases Page -->
+                <section class="page" id="page-databases">
+                    <div class="page-toolbar">
+                        <div class="toolbar-input-group">
+                            <input type="text" id="new-db-name" class="input-field" placeholder="{{ t.DB_NEW_PLACEHOLDER }}">
+                            <button class="action-btn action-btn-primary" onclick="createDatabase()">
+                                <i class="fa-solid fa-plus"></i> {{ t.BTN_CREATE }}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="databases-list" id="databases-list"></div>
+                </section>
+
+                <!-- Terminal Page -->
+                <section class="page" id="page-terminal">
+                    <div class="terminal-container glass-card">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="terminal-title">{{ t.TERMINAL_TITLE }}</span>
+                        </div>
+                        <div class="terminal-output" id="terminal-output">
+                            <div class="terminal-welcome">{{ t.TERMINAL_WELCOME }}</div>
+                        </div>
+                        <div class="terminal-input-row">
+                            <span class="terminal-prompt">$</span>
+                            <input type="text" id="terminal-input" class="terminal-input" placeholder="{{ t.TERMINAL_PLACEHOLDER }}" onkeydown="handleTerminalKey(event)">
+                            <button class="action-btn action-btn-primary" onclick="runTerminalCommand()">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Logs Page -->
+                <section class="page" id="page-logs">
+                    <div class="logs-layout">
+                        <div class="logs-sidebar glass-card" id="logs-sidebar"></div>
+                        <div class="logs-viewer glass-card">
+                            <div class="logs-viewer-header">
+                                <h3 id="log-title">{{ t.LOG_SELECT_PROMPT }}</h3>
+                                <div class="logs-viewer-actions">
+                                    <button class="btn-sm btn-ghost" onclick="refreshCurrentLog()"><i class="fa-solid fa-arrows-rotate"></i> {{ t.BTN_REFRESH }}</button>
+                                    <button class="btn-sm btn-danger" onclick="clearCurrentLog()"><i class="fa-solid fa-trash-can"></i> {{ t.BTN_CLEAR }}</button>
+                                </div>
+                            </div>
+                            <pre class="log-output" id="log-output">{{ t.LOG_EMPTY_PLACEHOLDER }}</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Ports Page -->
+                <section class="page" id="page-ports">
+                    <div class="page-toolbar">
+                        <button class="action-btn action-btn-ghost" onclick="loadPorts()">
+                            <i class="fa-solid fa-arrows-rotate"></i> {{ t.BTN_REFRESH }}
+                        </button>
+                    </div>
+                    <div class="ports-grid" id="ports-grid"></div>
+                </section>
+
+                <!-- Tor Page -->
+                <section class="page" id="page-tor">
+                    <div class="tor-container">
+                        <!-- Hero Section -->
+                        <div class="glass-card tor-header-card">
+                            <div class="tor-header-info">
+                                <div class="tor-header-icon"><i class="fa-solid fa-mask"></i></div>
+                                <div class="tor-header-text">
+                                    <h1>{{ t.TOR_TITLE }}</h1>
+                                    <p>{{ t.TOR_DESC }}</p>
+                                </div>
+                            </div>
+                            <div id="tor-status-chip-container">
+                                <div class="tor-status-chip inactive" id="tor-status-chip">
+                                    <i class="fa-solid fa-circle"></i> <span>{{ t.STOPPED }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Grid -->
+                        <div class="tor-main-grid">
+                            <!-- Identity & Address -->
+                            <div class="glass-card tor-panel">
+                                <div class="tor-panel-title">
+                                    <i class="fa-solid fa-fingerprint"></i> {{ t.TOR_ADDR }}
+                                </div>
+                                <div class="tor-address-display">
+                                    <code id="onion-address">---.onion</code>
+                                    <button class="btn-sm btn-ghost" onclick="copyOnionAddress()" id="btn-copy-onion" title="{{ t.TOR_COPY }}">
+                                        <i class="fa-solid fa-copy"></i>
+                                    </button>
+                                </div>
+                                <div id="tor-info-box" class="tor-info-box" style="display: none;">
+                                    <i class="fa-solid fa-shield-halved"></i> {{ t.TOR_ACTIVE_INFO }}
+                                </div>
+                                <div id="tor-warn-box" class="tor-warn-box" style="display: none;">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> {{ t.TOR_BINARY_WARN }}
+                                </div>
+                            </div>
+
+                            <!-- Target Project -->
+                            <div class="glass-card tor-panel">
+                                <div class="tor-panel-title">
+                                    <i class="fa-solid fa-map-location-dot"></i> {{ t.TOR_SELECT_PROJ }}
+                                </div>
+                                <p class="setting-hint">{{ t.TOR_PROJ_DESC }}</p>
+                                <div class="custom-select-container" id="tor-project-custom-select">
+                                    <div class="custom-select-trigger" onclick="toggleCustomSelect()">
+                                        <i class="fa-solid fa-folder-tree"></i>
+                                        <span id="selected-project-label">-- {{ t.TOR_SELECT_PROJ }} --</span>
+                                        <i class="fa-solid fa-chevron-down caret"></i>
+                                    </div>
+                                    <div class="custom-select-options" id="custom-select-options">
+                                        <!-- Options will be injected by JS -->
+                                    </div>
+                                    <input type="hidden" id="tor-project-select" value="">
+                                </div>
+                                <div class="project-select-actions">
+                                    <button class="btn-save-apply" onclick="applyTorProject()">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i> {{ t.BTN_SAVE or 'Kaydet' }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Actions -->
+                        <div class="glass-card tor-action-footer">
+                            <div class="tor-reset-zone">
+                                <button class="btn-sm btn-ghost tor-reset-btn" onclick="confirmResetTor()">
+                                    <i class="fa-solid fa-arrows-rotate"></i> {{ t.TOR_RESET }}
+                                </button>
+                            </div>
+                            <div class="tor-control-buttons" id="tor-actions-ui">
+                                <!-- JS Injection: Start/Stop buttons -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dynamic DNS Page -->
+                <section class="page" id="page-ddns">
+                    <div class="tor-container">
+                        <div class="glass-card tor-header-card">
+                            <div class="tor-header-info">
+                                <div class="tor-header-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                <div class="tor-header-text">
+                                    <h1>{{ t.DDNS_TITLE or 'Dynamic DNS' }}</h1>
+                                    <p>{{ t.DDNS_DESC or 'Dinamiğin IP adresinizi alan adınıza bağlayın.' }}</p>
+                                </div>
+                            </div>
+                            <div id="ddns-status-chip-container">
+                                <div class="tor-status-chip inactive" id="ddns-status-chip">
+                                    <i class="fa-solid fa-circle"></i> <span id="ddns-status-text">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card tor-panel" style="margin-bottom: 25px;">
+                            <div class="tor-panel-title">
+                                <i class="fa-solid fa-gears"></i> {{ t.PUBDOMAIN_CONFIG or 'Yapılandırma' }}
+                            </div>
+                            <div class="settings-form">
+                                <div class="setting-row">
+                                    <span class="setting-label">{{ t.PUBDOMAIN_PROVIDER or 'Sağlayıcı' }}</span>
+                                    <div class="custom-select-container" id="ddns-provider-custom-select">
+                                        <div class="custom-select-trigger" onclick="toggleDDNSProviderSelect()">
+                                            <i class="fa-solid fa-server"></i>
+                                            <span id="ddns-selected-provider-label">DuckDNS</span>
+                                            <i class="fa-solid fa-chevron-down caret"></i>
+                                        </div>
+                                        <div class="custom-select-options" id="ddns-provider-options">
+                                            <div class="custom-option selected" onclick="selectDDNSProvider('duckdns')">
+                                                <i class="fa-solid fa-duck"></i> <span>DuckDNS</span>
+                                            </div>
+                                            <div class="custom-option" onclick="selectDDNSProvider('noip')">
+                                                <i class="fa-solid fa-circle-nodes"></i> <span>No-IP</span>
+                                            </div>
+                                            <div class="custom-option" onclick="selectDDNSProvider('freedns')">
+                                                <i class="fa-solid fa-feather"></i> <span>Afraid.org (FreeDNS)</span>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" id="ddns-provider" value="duckdns">
+                                    </div>
+                                </div>
+
+                                <!-- DuckDNS Settings -->
+                                <div id="ddns-creds-duckdns" class="ddns-cred-group">
+                                    <div class="setting-row">
+                                        <span class="setting-label">Domain</span>
+                                        <input type="text" id="ddns-duckdns-domain" class="input-field-sm" placeholder="example">
+                                        <p class="setting-hint">.duckdns.org hariç ismi yazın.</p>
+                                    </div>
+                                    <div class="setting-row">
+                                        <span class="setting-label">Token</span>
+                                        <input type="password" id="ddns-duckdns-token" class="input-field-sm" placeholder="Your token">
+                                    </div>
+                                </div>
+
+                                <!-- No-IP Settings -->
+                                <div id="ddns-creds-noip" class="ddns-cred-group" style="display:none;">
+                                    <div class="setting-row">
+                                        <span class="setting-label">{{ t.NODE_PATH_LABEL or 'Dosya Yolu' }} (Hostname)</span>
+                                        <input type="text" id="ddns-noip-host" class="input-field-sm" placeholder="example.ddns.net">
+                                    </div>
+                                    <div class="setting-row">
+                                        <span class="setting-label">Kullanıcı Adı</span>
+                                        <input type="text" id="ddns-noip-user" class="input-field-sm" placeholder="email@example.com">
+                                    </div>
+                                    <div class="setting-row">
+                                        <span class="setting-label">Şifre</span>
+                                        <input type="password" id="ddns-noip-pass" class="input-field-sm" placeholder="Password">
+                                    </div>
+                                </div>
+
+                                <!-- FreeDNS Settings -->
+                                <div id="ddns-creds-freedns" class="ddns-cred-group" style="display:none;">
+                                    <div class="setting-row">
+                                        <span class="setting-label">Update Token (Key)</span>
+                                        <input type="password" id="ddns-freedns-token" class="input-field-sm" placeholder="Your FreeDNS update key">
+                                        <p class="setting-hint">Direct Update URL'deki token kısmını buraya yapıştırın.</p>
+                                    </div>
+                                </div>
+
+                                <div class="project-select-actions">
+                                    <button class="btn-save-apply" onclick="saveDDNSConfig()">
+                                        <i class="fa-solid fa-floppy-disk"></i> {{ t.BTN_SAVE or 'Kaydet' }}
+                                    </button>
+                                    <button class="btn-save-apply" onclick="updateDDNSNow()" style="background: var(--primary-color);">
+                                        <i class="fa-solid fa-sync"></i> {{ t.BTN_REFRESH or 'Güncelle' }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card tor-panel">
+                            <div class="tor-panel-title">
+                                <i class="fa-solid fa-history"></i> {{ t.PAGE_LOGS or 'Günlükler' }}
+                            </div>
+                            <div class="tor-info-box" id="ddns-log-box">
+                                <span id="ddns-last-update">Son Güncelleme: --</span><br>
+                                <span id="ddns-log-status">Durum: Bekleniyor...</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card tor-action-footer">
+                            <div class="tor-reset-zone"></div>
+                            <div class="tor-control-buttons" id="ddns-actions-ui">
+                                <!-- JS Injection: Start/Stop buttons -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Public Domain Page -->
+                <section class="page" id="page-pubdomain">
+                    <div class="tor-container">
+                        <div class="glass-card tor-header-card">
+                            <div class="tor-header-info">
+                                <div class="tor-header-icon"><i class="fa-solid fa-globe"></i></div>
+                                <div class="tor-header-text">
+                                    <h1>{{ t.PUBDOMAIN_TITLE or 'Public Domain' }}</h1>
+                                    <p>{{ t.PUBDOMAIN_DESC or 'Local projelerinizi internete açın.' }}</p>
+                                </div>
+                            </div>
+                            <div id="pubdomain-status-chip-container">
+                                <div class="tor-status-chip inactive" id="pubdomain-status-chip">
+                                    <i class="fa-solid fa-circle"></i> <span>{{ t.STOPPED }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tor-main-grid">
+                            <!-- Provider & Token -->
+                            <div class="glass-card tor-panel">
+                                <div class="tor-panel-title">
+                                    <i class="fa-solid fa-key"></i> {{ t.PUBDOMAIN_CONFIG or 'Yapılandırma' }}
+                                </div>
+                                <div class="setting-row">
+                                    <span class="setting-label">{{ t.PUBDOMAIN_PROVIDER or 'Sağlayıcı' }}</span>
+                                    <div class="custom-select-container" id="pubdomain-provider-custom-select">
+                                        <div class="custom-select-trigger" onclick="togglePubDomainProviderSelect()">
+                                            <i class="fa-solid fa-server"></i>
+                                            <span id="pubdomain-selected-provider-label">Cloudflare Tunnel</span>
+                                            <i class="fa-solid fa-chevron-down caret"></i>
+                                        </div>
+                                        <div class="custom-select-options" id="pubdomain-provider-options">
+                                            <div class="custom-option selected" onclick="selectPubDomainProvider('cloudflare')">
+                                                <i class="fa-solid fa-cloud"></i> <span>Cloudflare Tunnel</span>
+                                            </div>
+                                            <div class="custom-option" onclick="selectPubDomainProvider('ngrok')">
+                                                <i class="fa-solid fa-bolt"></i> <span>Ngrok</span>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" id="pubdomain-provider" value="cloudflare">
+                                    </div>
+                                </div>
+                                <div class="setting-row">
+                                    <span class="setting-label">{{ t.PUBDOMAIN_TOKEN or 'Token / AuthKey' }}</span>
+                                    <input type="password" id="pubdomain-token" class="input-field-sm" placeholder="---">
+                                </div>
+                                <p class="setting-hint" id="pubdomain-hint">{{ t.PUBDOMAIN_CF_HINT or 'Cloudflare Tunnel token\'ınızı buraya yapıştırın.' }}</p>
+                            </div>
+
+                            <!-- Target Project -->
+                            <div class="glass-card tor-panel">
+                                <div class="tor-panel-title">
+                                    <i class="fa-solid fa-map-location-dot"></i> {{ t.TOR_SELECT_PROJ }}
+                                </div>
+                                <div class="custom-select-container" id="pubdomain-project-custom-select">
+                                    <div class="custom-select-trigger" onclick="togglePubDomainSelect()">
+                                        <i class="fa-solid fa-folder-tree"></i>
+                                        <span id="pubdomain-selected-project-label">-- {{ t.TOR_SELECT_PROJ }} --</span>
+                                        <i class="fa-solid fa-chevron-down caret"></i>
+                                    </div>
+                                    <div class="custom-select-options" id="pubdomain-custom-select-options"></div>
+                                    <input type="hidden" id="pubdomain-project-select" value="">
+                                </div>
+                                <div class="project-select-actions">
+                                    <button class="btn-save-apply" onclick="savePubDomainConfig()">
+                                        <i class="fa-solid fa-floppy-disk"></i> {{ t.BTN_SAVE }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card tor-action-footer">
+                            <div class="tor-control-buttons" id="pubdomain-actions-ui">
+                                <!-- JS Injection -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Node.js Page -->
+                <section class="page" id="page-nodejs">
+                    <div class="tor-container"> <!-- Reuse tor-container for consistent header style -->
+                        <div class="glass-card tor-header-card">
+                            <div class="tor-header-info">
+                                <div class="tor-header-icon" style="color: #68a063;"><i class="fa-brands fa-node-js"></i></div>
+                                <div class="tor-header-text">
+                                    <h1>{{ t.NODE_TITLE }}</h1>
+                                    <p>{{ t.NODE_DESC }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="node-grid">
+                            <!-- Versions -->
+                            <div class="glass-card node-panel">
+                                <div class="section-head">
+                                    <h3><i class="fa-solid fa-list-check"></i> {{ t.NODE_INSTALLED_VERSIONS }}</h3>
+                                    <button class="btn-sm btn-ghost" onclick="loadNodeInfo()"><i class="fa-solid fa-arrows-rotate"></i></button>
+                                </div>
+                                <div class="node-versions-list" id="node-versions-list"></div>
+                            </div>
+
+                            <!-- Global Packages -->
+                            <div class="glass-card node-panel">
+                                <div class="section-head">
+                                    <h3><i class="fa-solid fa-boxes-stacked"></i> {{ t.NODE_GLOBAL_PACKAGES }}</h3>
+                                    <button class="btn-sm btn-ghost" onclick="loadNodePackages()"><i class="fa-solid fa-arrows-rotate"></i></button>
+                                </div>
+                                <div class="node-packages-list" id="node-packages-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hosts Page -->
+                <section class="page" id="page-hosts">
+                    <div class="hosts-editor glass-card">
+                        <div class="hosts-header">
+                            <h3><i class="fa-solid fa-file-code"></i> {{ t.HOSTS_TITLE }}</h3>
+                            <button class="action-btn action-btn-primary" onclick="saveHostsFile()">
+                                <i class="fa-solid fa-floppy-disk"></i> {{ t.BTN_SAVE }}
+                            </button>
+                        </div>
+                        <textarea id="hosts-editor" class="hosts-textarea" spellcheck="false"></textarea>
+                    </div>
+                </section>
+
+                <!-- Settings Page -->
+                <section class="page" id="page-settings">
+                    <div class="settings-grid">
+                        <div class="glass-card settings-panel">
+                            <h3><i class="fa-solid fa-map-location-dot"></i> {{ t.SETTINGS_PATHS }}</h3>
+                            <div class="settings-list" id="settings-paths"></div>
+                        </div>
+                        <div class="glass-card settings-panel">
+                            <h3><i class="fa-solid fa-network-wired"></i> {{ t.SETTINGS_STARTUP }}</h3>
+                            <div class="settings-list" id="settings-startup"></div>
+                        </div>
+                        <div class="glass-card settings-panel">
+                            <h3><i class="fa-solid fa-plug"></i> Servis Portları</h3>
+                            <div class="settings-list" id="settings-ports"></div>
+                        </div>
+                        <div class="glass-card settings-panel">
+                            <h3><i class="fa-solid fa-toggle-on"></i> {{ t.SETTINGS_SERVICES }}</h3>
+                            <div class="settings-list" id="settings-services"></div>
+                        </div>
+                        <div class="glass-card settings-panel">
+                            <h3><i class="fa-solid fa-eye-slash"></i> Dashboard Görünümü</h3>
+                            <div class="settings-list" id="settings-visibility"></div>
+                        </div>
+                        <div class="glass-card settings-panel">
+                            <h3><i class="fa-solid fa-link"></i> Hızlı Erişim Düzenleyici</h3>
+                            <div class="settings-list" id="settings-quicklinks"></div>
+                        </div>
+                        <div class="glass-card settings-panel settings-panel-wide">
+                            <h3><i class="fa-solid fa-file-lines"></i> octobox.ini</h3>
+                            <pre class="config-preview" id="config-preview"></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tools Page -->
+                <section class="page" id="page-tools">
+                    <div class="tools-grid" id="tools-grid"></div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+        <div class="modal-content glass-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modal-title">{{ t.MSG_CONFIRM }}</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <script>const LANG = {{ t | tojson | safe }};</script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
