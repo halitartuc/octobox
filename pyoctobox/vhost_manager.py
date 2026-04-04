@@ -126,9 +126,10 @@ class VHostManager:
         return conf_path
 
     def add_to_hosts(self, project_name):
-        """Add hostname to Windows hosts file."""
+        """Add hostname to Windows hosts file (IPv4 and IPv6)."""
         hostname = project_name + self.tld
-        entry = f"127.0.0.1\t{hostname}"
+        entry_v4 = f"127.0.0.1\t{hostname}"
+        entry_v6 = f"::1\t{hostname}"
 
         try:
             with open(HOSTS_FILE, "r", encoding="utf-8") as f:
@@ -138,7 +139,7 @@ class VHostManager:
                 return {"status": "exists", "message": f"{hostname} zaten hosts dosyasında"}
 
             with open(HOSTS_FILE, "a", encoding="utf-8") as f:
-                f.write(f"\n{entry}\n")
+                f.write(f"\n{entry_v4}\n{entry_v6}\n")
 
             return {"status": "added", "message": f"{hostname} hosts dosyasına eklendi"}
         except PermissionError:

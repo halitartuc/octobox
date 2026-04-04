@@ -228,7 +228,7 @@ class ServiceManager:
             elif service_name == "memcached":
                 return self._start_generic(service_name)
             elif service_name == "cronical":
-                return self._start_generic(service_name)
+                return self._start_generic(service_name, args=["--console"])
             elif service_name == "tor":
                 return self._start_tor()
             elif service_name == "pubdomain":
@@ -552,10 +552,12 @@ class ServiceManager:
             
         return {"status": "started", "message": "PHP-CGI başlatıldı", "pid": proc.pid}
 
-    def _start_generic(self, service_name):
+    def _start_generic(self, service_name, args=None):
         """Start a generic service (redis, memcached)."""
         info = self.paths[service_name]
         cmd = [info["bin"]]
+        if args:
+            cmd.extend(args)
 
         proc = subprocess.Popen(
             cmd, cwd=info["dir"],
