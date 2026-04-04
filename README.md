@@ -3,8 +3,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue.svg)](#installation)
-[![Software Version](https://img.shields.io/badge/version-1.0.0-orange.svg)](#)
-[![UI Design](https://img.shields.io/badge/Design-Senior%20Dev%20Aesthetic-eb4034.svg)](#)
+[![Software Version](https://img.shields.io/badge/version-2.0.0-orange.svg)](#)
+[![UI Design](https://img.shields.io/badge/Design-HalitArtuc-eb4034.svg)](#)
 
 **Octobox** is a powerful, senior-engineered local development environment designed to be the modern successor to outdated tools like XAMPP and Laragon. It provides an all-in-one ecosystem for developers who demand speed, isolation, and a premium user experience.
 
